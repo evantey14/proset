@@ -79,7 +79,7 @@ These are pure functions or a small class, testable without sockets:
 - `npm run dev` runs the Vite dev server and `node --watch backend/server.js` together via `concurrently`, or with two scripts if that's simpler.
 - `npm run build` runs `vite build` and outputs to `dist/`. `npm start` runs `node backend/server.js`.
 - `npm test` uses `node --test` for game logic and `frontend/helpers.js` (`findSet`, `togglePresence`). There are no UI tests. *(My call.)*
-- Linting uses Prettier plus ESLint 9 flat config with the react-hooks plugin. Husky and lint-staged are removed. *(My call: fewer moving parts.)*
+- Linting and formatting use `oxlint` (with the react and react-hooks rules) and `oxfmt`, run with `npm run lint` and `npm run fmt`. ESLint, Prettier, Husky and lint-staged are removed. *(Evan's choice.)*
 - `Procfile`, `heroku-postbuild`, `docker-compose.yml`, the two old Dockerfiles, `.eslintrc.yml`, `frontend/.env`, and the Jade views are removed.
 
 ### Deploy (Coolify)
