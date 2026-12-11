@@ -73,32 +73,32 @@
 }
 
 .red {
-  background: #c94a4a;
+  background: IndianRed;
   grid-area: 1 / 1;
 }
 
 .orange {
-  background: #e8860c;
+  background: orange;
   grid-area: 1 / 2;
 }
 
 .yellow {
-  background: #e3b505;
+  background: #f5c518;
   grid-area: 2 / 1;
 }
 
 .green {
-  background: #2e9d5b;
+  background: MediumSeaGreen;
   grid-area: 2 / 2;
 }
 
 .blue {
-  background: #3b63d9;
+  background: RoyalBlue;
   grid-area: 3 / 1;
 }
 
 .purple {
-  background: #8a5cd0;
+  background: MediumPurple;
   grid-area: 3 / 2;
 }
 
