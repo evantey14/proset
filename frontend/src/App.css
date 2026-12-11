@@ -97,3 +97,68 @@
   background: MediumPurple;
   grid-area: 3 / 2;
 }
+
+/* ---------- phones and narrow windows: same look, stacked layout ---------- */
+@media (max-width: 900px) {
+  #root {
+    grid-template-columns: minmax(0, 1fr);
+    place-items: start stretch;
+    padding: 16px;
+  }
+
+  /* Let Info's pieces sit in the page flow so the table can go right after the timer. */
+  #info {
+    display: contents;
+  }
+  #info > h1 {
+    order: 1;
+    margin: 0;
+  }
+  #info > p:nth-of-type(1) {
+    order: 2; /* goal */
+  }
+  #info > p:nth-of-type(3) {
+    order: 3; /* game duration */
+    margin-top: 0;
+  }
+  #table {
+    order: 4;
+  }
+  #info > button {
+    order: 5;
+    justify-self: center;
+    margin-top: 16px;
+  }
+  #scoreboard {
+    order: 6;
+  }
+  #info > p:nth-of-type(4),
+  #info > ol {
+    order: 7; /* high scores */
+  }
+  #info > p:nth-of-type(2) {
+    order: 8; /* links */
+  }
+
+  #table {
+    width: 100%;
+    height: auto;
+    grid-template-rows: auto;
+    grid-gap: 12px;
+  }
+
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+    aspect-ratio: 12 / 17;
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
