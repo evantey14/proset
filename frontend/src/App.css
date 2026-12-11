@@ -108,6 +108,10 @@
   border: 0;
   background: #ebebeb;
   font: inherit;
+  color: inherit; /* iOS Safari colors button text blue by default */
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
   cursor: pointer;
   touch-action: manipulation;
 }
