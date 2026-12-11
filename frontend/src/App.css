@@ -103,7 +103,8 @@
   #root {
     grid-template-columns: minmax(0, 1fr);
     place-items: start stretch;
-    padding: 16px;
+    row-gap: 8px;
+    padding: 24px max(24px, env(safe-area-inset-right)) 40px max(24px, env(safe-area-inset-left));
   }
 
   /* Let Info's pieces sit in the page flow so the table can go right after the timer. */
@@ -120,6 +121,7 @@
   #info > p:nth-of-type(3) {
     order: 3; /* game duration */
     margin-top: 0;
+    margin-bottom: 16px;
   }
   #table {
     order: 4;
@@ -127,7 +129,7 @@
   #info > button {
     order: 5;
     justify-self: center;
-    margin-top: 16px;
+    margin: 24px 0 8px;
   }
   #scoreboard {
     order: 6;
@@ -135,6 +137,12 @@
   #info > p:nth-of-type(4),
   #info > ol {
     order: 7; /* high scores */
+  }
+  #info > p:nth-of-type(4) {
+    margin-bottom: 0;
+  }
+  #info > ol {
+    margin-top: 0;
   }
   #info > p:nth-of-type(2) {
     order: 8; /* links */
@@ -144,7 +152,7 @@
     width: 100%;
     height: auto;
     grid-template-rows: auto;
-    grid-gap: 12px;
+    grid-gap: 16px;
   }
 
   .card {
