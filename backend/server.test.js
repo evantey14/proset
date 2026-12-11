@@ -91,3 +91,12 @@ test("disconnect removes player", async () => {
   assert.ok(msg);
   b.ws.close();
 });
+
+test("oversized frames close the socket", async () => {
+  const c = await client();
+  await c.next("initialize");
+  c.ws.send(JSON.stringify({ type: "guess", cards: Array(10_000).fill(1) }));
+  const [code] = await once(c.ws, "close");
+  assert.equal(code, 1009);
+  assert.equal((await fetch(`${base}/healthz`)).status, 200);
+});

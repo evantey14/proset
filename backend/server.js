@@ -54,7 +54,8 @@ export function createApp({ distDir, dbPath, pingIntervalMs = 30_000 }) {
     }
   });
 
-  const wss = new WebSocketServer({ server, path: "/ws" });
+  // Guesses are a handful of small ints; anything bigger is junk.
+  const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 4096 });
   const broadcast = (msg) => {
     const data = JSON.stringify(msg);
     for (const ws of wss.clients) if (ws.readyState === ws.OPEN) ws.send(data);
@@ -64,6 +65,9 @@ export function createApp({ distDir, dbPath, pingIntervalMs = 30_000 }) {
   wss.on("connection", (ws) => {
     ws.isAlive = true;
     ws.on("pong", () => (ws.isAlive = true));
+    // Protocol errors (e.g. oversized frames) close the socket; without a
+    // listener they'd be thrown as uncaught exceptions and kill the server.
+    ws.on("error", (err) => console.warn(`socket error: ${err.message}`));
 
     const name = game.addPlayer();
     ws.send(JSON.stringify({ type: "initialize", name, highScores: scores.top() }));
