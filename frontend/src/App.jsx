@@ -1,0 +1,99 @@
+import React, { useState, useEffect, useRef } from "react";
+import "./App.css";
+
+import Card from "./Card";
+import Info from "./Info";
+import Scoreboard from "./Scoreboard";
+import { positions } from "./constants";
+import { comparePlayers, findSet, togglePresence } from "./helpers";
+import { connect } from "./socket";
+
+function App() {
+  const socket = useRef();
+  const [cards, setCards] = useState([]);
+  const [selectedCards, setSelectedCards] = useState([]);
+  const [players, setPlayers] = useState([]);
+  const [name, setName] = useState("");
+  const [startTime, setStartTime] = useState(() => Date.now());
+  const [highScores, setHighScores] = useState([]);
+
+  useEffect(() => {
+    const conn = connect({
+      onMessage: (data) => {
+        switch (data.type) {
+          case "refreshGame":
+            setSelectedCards([]);
+            setCards(data.cards);
+            setPlayers(data.players.sort(comparePlayers));
+            if (data.startTime) {
+              setStartTime(Date.parse(data.startTime));
+            }
+            break;
+          case "refreshHighScores":
+            setHighScores(data.highScores);
+            break;
+          case "initialize":
+            setName(data.name);
+            setHighScores(data.highScores);
+            break;
+        }
+      },
+    });
+    socket.current = conn;
+    return () => conn.close();
+  }, []);
+
+  const guess = (cards) => socket.current.send({ type: "guess", cards });
+
+  function handleClick(card) {
+    let newSelectedCards = togglePresence(selectedCards, card);
+    if (newSelectedCards.length > 0) {
+      guess(newSelectedCards);
+    }
+    setSelectedCards(newSelectedCards);
+  }
+
+  // Keep the keydown listener registered once; it always calls the latest handler.
+  const handleKey = useRef();
+  useEffect(() => {
+    handleKey.current = ({ key }) => {
+      if (cards[key - 1]) {
+        handleClick(cards[key - 1]);
+      }
+    };
+  });
+  useEffect(() => {
+    const listener = (event) => handleKey.current(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+
+  async function solve() {
+    const solution = await findSet(cards);
+    setSelectedCards(solution);
+    setTimeout(() => guess(solution), 3000);
+  }
+
+  return (
+    <React.Fragment>
+      <Info solve={solve} startTime={startTime} highScores={highScores} />
+      <div id="table">
+        {cards.map((card, index) => {
+          if (card === 0) return null;
+          return (
+            <Card
+              key={card /* This makes React re-animate when card is replaced. */}
+              value={card}
+              position={positions[index]}
+              selected={selectedCards.includes(card)}
+              handleClick={() => handleClick(card)}
+            />
+          );
+        })}
+      </div>
+      <Scoreboard players={players} name={name} />
+    </React.Fragment>
+  );
+}
+
+export default App;

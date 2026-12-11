@@ -16,8 +16,7 @@ const intToBinaryArray = (i, length) =>
     .split("")
     .map((s) => s === "1");
 
-const isValidSet = (cards) =>
-  !cards.includes(0) && cards.reduce((acc, cur) => acc ^ cur) === 0;
+const isValidSet = (cards) => !cards.includes(0) && cards.reduce((acc, cur) => acc ^ cur) === 0;
 
 const findSet = function (cards) {
   for (let i = 1; i < 128; i++) {

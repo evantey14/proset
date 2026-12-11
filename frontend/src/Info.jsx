@@ -4,10 +4,7 @@ function Info(props) {
   const [duration, setDuration] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(
-      () => setDuration(Date.now() - props.startTime),
-      1000
-    );
+    const interval = setInterval(() => setDuration(Date.now() - props.startTime), 1000);
     return () => clearInterval(interval);
   }, [props.startTime]);
 
