@@ -15,10 +15,6 @@ function Info(props) {
       <p>
         <strong>Goal</strong>: Find a set of cards with an even number of each color dot.
       </p>
-      <p>
-        <a href="https://github.com/evantey14/proset">source</a> |{" "}
-        <a href="https://github.com/evantey14">@evantey14</a>
-      </p>
       <p>Game Duration: {formatDuration(duration)}</p>
       <p>High Scores:</p>
       <ol>
