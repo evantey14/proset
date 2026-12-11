@@ -24,9 +24,7 @@ io.on("connection", async (socket) => {
     let game = await Game.findMostRecent();
     if (isASet(cards)) {
       game = await game.updateGame(name, cards);
-      console.log(
-        `${name} found a set: ${cards} (${game.deck.length} remaining.)`
-      );
+      console.log(`${name} found a set: ${cards} (${game.deck.length} remaining.)`);
       if (game.isOver()) {
         await game.end(async () => {
           io.emit("refreshHighScores", {

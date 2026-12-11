@@ -19,9 +19,7 @@ app.use(cookieParser());
 if (process.env.NODE_ENV === "production") {
   const buildPath = [__dirname, "..", "frontend", "build"];
   app.use(express.static(path.resolve(...buildPath)));
-  app.get("/", (req, res) =>
-    res.sendFile(path.resolve(...buildPath, "index.html"))
-  );
+  app.get("/", (req, res) => res.sendFile(path.resolve(...buildPath, "index.html")));
 }
 
 // catch 404 and forward to error handler
