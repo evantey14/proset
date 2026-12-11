@@ -158,8 +158,8 @@
   #info > button {
     order: 5;
     width: auto;
-    justify-self: start;
-    margin: 32px 0 16px max(0px, calc((100% - 330px) / 2)); /* left edge of the column */
+    justify-self: center;
+    margin: 32px 0 16px;
   }
   #scoreboard {
     order: 6;
