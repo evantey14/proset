@@ -111,6 +111,16 @@
   #info {
     display: contents;
   }
+  /* One shared column, the width of the table, so everything lines up with the cards. */
+  #root > *,
+  #info > * {
+    width: min(100%, 330px);
+    justify-self: center;
+    box-sizing: border-box;
+  }
+  #info > button {
+    width: auto;
+  }
   /* Center the title, goal, timer, high scores and links to match the scoreboard heading. */
   #info > * {
     text-align: center;
@@ -157,8 +167,6 @@
   }
 
   #table {
-    width: min(100%, 330px);
-    justify-self: center;
     height: auto;
     grid-template-rows: auto;
     grid-gap: 20px;
