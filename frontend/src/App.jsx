@@ -94,8 +94,8 @@ function App() {
       </div>
       <Scoreboard players={players} name={name} />
       <footer id="links">
-        <a href="https://github.com/evantey14/proset">source</a> |{" "}
-        <a href="https://github.com/evantey14">@evantey14</a>
+        Made by <a href="https://evantey.com">Evan Tey</a> |{" "}
+        <a href="https://github.com/evantey14/proset">source</a>
       </footer>
     </React.Fragment>
   );
