@@ -28,4 +28,10 @@ const findSet = function (cards) {
   }
 };
 
-export { comparePlayers, findSet, intToBinaryArray, togglePresence };
+// Milliseconds → "m:ss" (e.g. 301000 → "5:01").
+const formatDuration = (ms) => {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+export { comparePlayers, formatDuration, findSet, intToBinaryArray, togglePresence };

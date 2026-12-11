@@ -13,18 +13,22 @@
   text-align: center;
 }
 
+/* Line up the tops of the title, table and scoreboard. */
+#info h1,
+#scoreboard h1 {
+  margin-top: 0;
+}
+
 #table {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(3, 1fr);
   grid-gap: 25px;
   grid-template-areas:
     ". one one two two ."
     "three three four four five five"
     ". six six seven seven .";
   place-items: center;
-  width: 600px;
-  height: 600px;
+  width: 410px; /* 3 cards (120px) + 2 gaps (25px) */
 }
 
 .card {
@@ -139,6 +143,8 @@
   /* Left-align everything inside that column, like the desktop sidebar. */
   #scoreboard h1 {
     text-align: left;
+    font-size: 1.5em;
+    margin-bottom: 8px;
   }
   #info > h1 {
     order: 1;
@@ -146,11 +152,11 @@
   }
   #info > p:nth-of-type(1) {
     order: 2; /* goal */
+    margin: 0;
   }
   #info > p:nth-of-type(3) {
     order: 3; /* game duration */
-    margin-top: 0;
-    margin-bottom: 24px;
+    margin: 0 0 24px; /* title, goal and timer group together; bigger gap before the table */
   }
   #table {
     order: 4;
