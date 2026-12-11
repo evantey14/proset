@@ -103,13 +103,21 @@
   #root {
     grid-template-columns: minmax(0, 1fr);
     place-items: start stretch;
-    row-gap: 8px;
+    row-gap: 16px;
     padding: 24px max(24px, env(safe-area-inset-right)) 40px max(24px, env(safe-area-inset-left));
   }
 
   /* Let Info's pieces sit in the page flow so the table can go right after the timer. */
   #info {
     display: contents;
+  }
+  /* Center the title, goal, timer, high scores and links to match the scoreboard heading. */
+  #info > * {
+    text-align: center;
+  }
+  #info > ol {
+    padding: 0;
+    list-style-position: inside;
   }
   #info > h1 {
     order: 1;
@@ -121,7 +129,7 @@
   #info > p:nth-of-type(3) {
     order: 3; /* game duration */
     margin-top: 0;
-    margin-bottom: 16px;
+    margin-bottom: 24px;
   }
   #table {
     order: 4;
@@ -129,7 +137,7 @@
   #info > button {
     order: 5;
     justify-self: center;
-    margin: 24px 0 8px;
+    margin: 32px 0 16px;
   }
   #scoreboard {
     order: 6;
@@ -149,10 +157,11 @@
   }
 
   #table {
-    width: 100%;
+    width: min(100%, 330px);
+    justify-self: center;
     height: auto;
     grid-template-rows: auto;
-    grid-gap: 16px;
+    grid-gap: 20px;
   }
 
   .card {
