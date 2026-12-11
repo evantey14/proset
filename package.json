@@ -1,35 +1,29 @@
 {
-  "cacheDirectories": ["backend/node_modules", "frontend/node_modules"],
-  "devDependencies": {
-    "babel-eslint": "^10.1.0",
-    "eslint": "^7.5.0",
-    "eslint-config-prettier": "^6.11.0",
-    "eslint-config-react-app": "^5.2.1",
-    "eslint-config-standard": "^14.1.1",
-    "eslint-plugin-flowtype": "^5.2.0",
-    "eslint-plugin-import": "^2.22.0",
-    "eslint-plugin-jsx-a11y": "^6.3.1",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^4.2.1",
-    "eslint-plugin-react": "^7.20.3",
-    "eslint-plugin-react-hooks": "^4.0.8",
-    "eslint-plugin-standard": "^4.0.1",
-    "husky": ">=4",
-    "lint-staged": ">=10",
-    "prettier": "^2.0.5"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
-  "lint-staged": {
-    "*.{js,css,md}": "prettier --write",
-    "*.{js}": "eslint --fix"
+  "name": "proset",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   },
   "scripts": {
-    "start": "node ./backend/bin/www",
-    "install": "yarn --cwd frontend install && yarn --cwd backend install",
-    "heroku-postbuild": "yarn --cwd frontend build"
+    "dev": "concurrently -k \"node --watch backend/server.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node backend/server.js",
+    "test": "node --test",
+    "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.2"
   }
 }

@@ -86,4 +86,4 @@ const desserts = [
   "Zucchini Bread",
 ];
 
-module.exports = desserts;
+export default desserts;
