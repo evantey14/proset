@@ -98,7 +98,7 @@
   grid-area: 3 / 2;
 }
 
-/* Styled like a card: same gray, same shadow as a selected card while pressed. */
+/* Styled like a card: same gray, a shade darker on hover and press. */
 .solve {
   padding: 10px 16px;
   border: 0;
@@ -113,7 +113,7 @@
 }
 
 .solve:active {
-  box-shadow: 0 10px 20px 0px rgba(0, 0, 0, 0.5);
+  background: LightGray;
 }
 
 /* ---------- phones and narrow windows: same look, stacked layout ---------- */
