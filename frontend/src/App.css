@@ -118,16 +118,9 @@
     justify-self: center;
     box-sizing: border-box;
   }
-  #info > button {
-    width: auto;
-  }
-  /* Center the title, goal, timer, high scores and links to match the scoreboard heading. */
-  #info > * {
-    text-align: center;
-  }
-  #info > ol {
-    padding: 0;
-    list-style-position: inside;
+  /* Left-align everything inside that column, like the desktop sidebar. */
+  #scoreboard h1 {
+    text-align: left;
   }
   #info > h1 {
     order: 1;
@@ -146,8 +139,9 @@
   }
   #info > button {
     order: 5;
-    justify-self: center;
-    margin: 32px 0 16px;
+    width: auto;
+    justify-self: start;
+    margin: 32px 0 16px max(0px, calc((100% - 330px) / 2)); /* left edge of the column */
   }
   #scoreboard {
     order: 6;
