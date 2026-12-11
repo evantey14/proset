@@ -176,6 +176,7 @@
   }
   #info > p:nth-of-type(2) {
     order: 8; /* links */
+    text-align: center;
   }
 
   #table {
