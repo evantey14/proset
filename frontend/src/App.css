@@ -1,7 +1,12 @@
 #root {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  /* Cards in the middle at their natural width; the sidebars share what's left.
+     Capped and centered so wide screens don't push the sidebars to the edges. */
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 40px;
   place-items: start center;
+  max-width: 1100px;
+  margin: 0 auto;
   padding: 50px;
 }
 
