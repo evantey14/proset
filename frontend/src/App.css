@@ -98,6 +98,24 @@
   grid-area: 3 / 2;
 }
 
+/* Styled like a card: same gray, same shadow as a selected card while pressed. */
+.solve {
+  padding: 10px 16px;
+  border: 0;
+  background: WhiteSmoke;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.solve:hover {
+  background: Gainsboro;
+}
+
+.solve:active {
+  box-shadow: 0 10px 20px 0px rgba(0, 0, 0, 0.5);
+}
+
 /* ---------- phones and narrow windows: same look, stacked layout ---------- */
 @media (max-width: 900px) {
   #root {

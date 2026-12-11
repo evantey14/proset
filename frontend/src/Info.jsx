@@ -25,7 +25,9 @@ function Info(props) {
           <li key={s}>{Math.floor(s / 1000)} s</li>
         ))}
       </ol>
-      <button onClick={props.solve}>Solve</button>
+      <button className="solve" onClick={props.solve}>
+        Show me a set
+      </button>
     </div>
   );
 }
