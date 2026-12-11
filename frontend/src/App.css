@@ -18,6 +18,16 @@
   grid-column: 1 / -1;
   margin-top: 40px;
   text-align: center;
+  color: #767676; /* quiet fine print; still 4.5:1 on white */
+}
+
+/* Links match the gray text; the underline marks them as links. */
+#links a {
+  color: inherit;
+}
+
+#links a:hover {
+  color: black;
 }
 
 /* Line up the tops of the title, table and scoreboard. */
