@@ -38,7 +38,7 @@
   place-items: center;
   width: 100px;
   height: 150px;
-  background: WhiteSmoke;
+  background: #ebebeb;
   padding: 10px;
   animation-duration: 1s;
   animation-name: pullOut;
@@ -73,32 +73,32 @@
 }
 
 .red {
-  background: IndianRed;
+  background: #c94a4a;
   grid-area: 1 / 1;
 }
 
 .orange {
-  background: orange;
+  background: #e8860c;
   grid-area: 1 / 2;
 }
 
 .yellow {
-  background: #ffe668;
+  background: #e3b505;
   grid-area: 2 / 1;
 }
 
 .green {
-  background: MediumSeaGreen;
+  background: #2e9d5b;
   grid-area: 2 / 2;
 }
 
 .blue {
-  background: RoyalBlue;
+  background: #3b63d9;
   grid-area: 3 / 1;
 }
 
 .purple {
-  background: MediumPurple;
+  background: #8a5cd0;
   grid-area: 3 / 2;
 }
 
@@ -106,18 +106,18 @@
 .solve {
   padding: 10px 16px;
   border: 0;
-  background: WhiteSmoke;
+  background: #ebebeb;
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .solve:hover {
-  background: Gainsboro;
+  background: #e0e0e0;
 }
 
 .solve:active {
-  background: LightGray;
+  background: #d6d6d6;
 }
 
 /* ---------- phones and narrow windows: same look, stacked layout ---------- */
