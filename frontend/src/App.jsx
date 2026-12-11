@@ -70,6 +70,7 @@ function App() {
 
   async function solve() {
     const solution = await findSet(cards);
+    if (!solution) return; // no table yet (e.g. reconnecting)
     setSelectedCards(solution);
     setTimeout(() => guess(solution), 3000);
   }
