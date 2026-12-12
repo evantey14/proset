@@ -13,7 +13,7 @@ Give players a harder way to play by changing how the dots look. A mode is a per
 ## Goals / non-goals
 
 - Goal: switch modes at any time, mid-game, with no effect on other players.
-- Goal: keep each player's choice across refreshes.
+- Non-goal: remembering the choice across refreshes. Every load starts on Default.
 - Non-goal: server-side modes, different decks, fewer colors, separate high scores. Those come later.
 - Anti-goal: a visual restyle. The selector must look like the existing plain controls (see the "Show me a set" button).
 
@@ -27,7 +27,7 @@ Evan picked option 1.
 
 ## Design
 
-- `App.jsx` holds `mode` state (`"default" | "mono" | "bw"`). It reads the initial value from `localStorage` (key `proset-mode`), falls back to `"default"` for missing or unknown values, and writes the value back on change.
+- `App.jsx` holds `mode` state (`"default" | "mono" | "bw"`), starting at `"default"`. Not persisted.
 - `#table` gets `className={mode}` (no class for default).
 - `App.css` gets two blocks: `.mono .red { background: #111 }` … through `.mono .purple`, and `.bw .dot { background: black }`.
 - `Info.jsx` gets a plain `<select>` labeled "Mode" with options Default / Monochrome / Black & White, placed just above the "Show me a set" button. It takes `mode` and `setMode` props. *(Claude's call: a native select is the plainest control and needs no new styling.)*
@@ -37,4 +37,4 @@ Evan picked option 1.
 ## Left to the builder
 
 - Exact gray values, if one looks too close to its neighbor in a screenshot.
-- Tests: a small unit test for reading a stored mode (unknown → default) if that logic is pulled into `helpers.js`. Otherwise, check it in the browser with screenshots on desktop and mobile widths.
+- Check it in the browser with screenshots on desktop and mobile widths.

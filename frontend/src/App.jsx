@@ -16,6 +16,7 @@ function App() {
   const [name, setName] = useState("");
   const [startTime, setStartTime] = useState(() => Date.now());
   const [highScores, setHighScores] = useState([]);
+  const [mode, setMode] = useState("default");
 
   useEffect(() => {
     const conn = connect({
@@ -77,8 +78,14 @@ function App() {
 
   return (
     <React.Fragment>
-      <Info solve={solve} startTime={startTime} highScores={highScores} />
-      <div id="table">
+      <Info
+        solve={solve}
+        startTime={startTime}
+        highScores={highScores}
+        mode={mode}
+        setMode={setMode}
+      />
+      <div id="table" className={mode === "default" ? undefined : mode}>
         {cards.map((card, index) => {
           if (card === 0) return null;
           return (

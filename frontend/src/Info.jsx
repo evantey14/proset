@@ -13,7 +13,8 @@ function Info(props) {
     <div id="info">
       <h1>Pro Set</h1>
       <p>
-        <strong>Goal</strong>: Find a set of cards with an even number of each color dot.
+        <strong>Goal</strong>: Find a set of cards with an even number of each
+        {props.mode === "bw" ? "" : " color"} dot.
       </p>
       <p>Game Duration: {formatDuration(duration)}</p>
       <p>High Scores:</p>
@@ -22,6 +23,14 @@ function Info(props) {
           <li key={s}>{formatDuration(s)}</li>
         ))}
       </ol>
+      <label className="mode">
+        Mode:{" "}
+        <select value={props.mode} onChange={(e) => props.setMode(e.target.value)}>
+          <option value="default">Default</option>
+          <option value="mono">Monochrome</option>
+          <option value="bw">Black &amp; White</option>
+        </select>
+      </label>
       <button className="solve" onClick={props.solve}>
         Show me a set
       </button>
