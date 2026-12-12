@@ -33,7 +33,7 @@ function Info(props) {
         </button>
         <button className="solve" onClick={props.newGame}>
           <Restart />
-          New game
+          Start a new game
         </button>
       </div>
     </div>

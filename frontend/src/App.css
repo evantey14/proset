@@ -64,6 +64,10 @@
   padding: 10px;
   animation-duration: 1s;
   animation-name: pullOut;
+  /* No pinch-zoom from cards, so two fingers on two cards each select one. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 @keyframes pullOut {
@@ -181,9 +185,11 @@
 }
 .actions {
   display: flex;
+  flex-wrap: wrap; /* stack the buttons when they don't fit side by side */
   gap: 8px;
 }
 .actions .solve {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -266,6 +272,7 @@
     order: 5;
     width: auto;
     justify-self: center;
+    justify-content: center;
     margin: 0 0 16px;
   }
   #scoreboard {
@@ -297,7 +304,6 @@
     max-width: 120px;
     height: auto;
     aspect-ratio: 12 / 17;
-    touch-action: manipulation;
   }
 }
 
