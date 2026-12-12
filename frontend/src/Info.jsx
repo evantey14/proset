@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { formatDuration } from "./helpers";
-import { ModeButtons, ModeCards, ModeLinks, ModeRadios } from "./ModePicker";
+import ModePicker from "./ModePicker";
 
 function Info(props) {
   const [duration, setDuration] = useState(0);
@@ -24,12 +24,7 @@ function Info(props) {
           <li key={s}>{formatDuration(s)}</li>
         ))}
       </ol>
-      <div className="modes">
-        <ModeLinks mode={props.mode} setMode={props.setMode} />
-        <ModeButtons mode={props.mode} setMode={props.setMode} />
-        <ModeCards mode={props.mode} setMode={props.setMode} />
-        <ModeRadios mode={props.mode} setMode={props.setMode} />
-      </div>
+      <ModePicker mode={props.mode} setMode={props.setMode} />
       <div className="actions">
         <button className="solve" onClick={props.solve}>
           Show me a set

@@ -149,29 +149,11 @@
   background: black;
 }
 
-/* Mode pickers: four candidates stacked while we choose one. */
-.modes {
-  margin-bottom: 24px;
-}
-.mode-picker {
-  margin-bottom: 14px;
-}
-.mode-link {
-  color: #767676;
-}
-.mode-link:hover {
-  color: black;
-}
-.mode-button {
-  padding: 4px 8px;
-  margin-right: 4px;
-}
-.mode-button.current {
-  background: #c8c8c8;
-}
+/* Mode picker: one mini card per mode, styled like the table cards. */
 .mode-cards {
   display: flex;
   gap: 10px;
+  margin-bottom: 24px;
 }
 .mini-card {
   display: grid;
@@ -197,11 +179,6 @@
   width: 6px;
   height: 6px;
 }
-.mode-radio {
-  margin-right: 8px;
-  white-space: nowrap;
-}
-
 .actions {
   display: flex;
   gap: 8px;
@@ -270,9 +247,10 @@
   #table {
     order: 4;
   }
-  #info > .modes {
+  #info > .mode-cards {
     order: 5;
-    margin: 32px 0 0;
+    justify-content: center; /* line up with the centered buttons below */
+    margin: 32px 0 16px;
   }
   #info > .actions {
     order: 5;
