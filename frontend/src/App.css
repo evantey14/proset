@@ -218,6 +218,12 @@
   background: #e0e0e0;
 }
 
+.solve:disabled {
+  background: #ebebeb;
+  color: #767676;
+  cursor: default;
+}
+
 .solve:active {
   background: #d6d6d6;
 }

@@ -1,15 +1,24 @@
 import React, { useEffect, useState } from "react";
-import { formatDuration } from "./helpers";
+import { formatDuration, secondsLeft } from "./helpers";
 import ModePicker from "./ModePicker";
 import { Lightbulb, Restart } from "./Icons";
 
 function Info(props) {
-  const [duration, setDuration] = useState(0);
-
+  // Tick once a second; also refresh right away when the timer or the hint
+  // cooldown restarts, so neither shows a stale value.
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const interval = setInterval(() => setDuration(Date.now() - props.startTime), 1000);
-    return () => clearInterval(interval);
-  }, [props.startTime]);
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0);
+    const interval = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+    };
+  }, [props.startTime, props.hintReadyAt]);
+
+  const duration = now - props.startTime;
+  const hintWait = secondsLeft(props.hintReadyAt, now);
 
   return (
     <div id="info">
@@ -31,9 +40,9 @@ function Info(props) {
       </ol>
       <ModePicker mode={props.mode} setMode={props.setMode} />
       <div className="actions">
-        <button className="solve" onClick={props.solve}>
+        <button className="solve" onClick={props.solve} disabled={hintWait > 0}>
           <Lightbulb />
-          Show me a set
+          Show me a set{hintWait > 0 && ` (${hintWait})`}
         </button>
         <button className="solve" onClick={props.newGame}>
           <Restart />

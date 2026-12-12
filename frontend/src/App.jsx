@@ -5,8 +5,11 @@ import Card from "./Card";
 import Info from "./Info";
 import Scoreboard from "./Scoreboard";
 import { positions } from "./constants";
-import { comparePlayers, findSet, togglePresence } from "./helpers";
+import { comparePlayers, findSet, sameCards, togglePresence } from "./helpers";
 import { connect } from "./socket";
+
+// After the table changes, "Show me a set" waits this long so it can't be spammed.
+const HINT_COOLDOWN_MS = 10_000;
 
 function App() {
   const socket = useRef();
@@ -24,6 +27,8 @@ function App() {
   const [startTime, setStartTime] = useState(() => Date.now());
   const [highScores, setHighScores] = useState([]);
   const [mode, setMode] = useState("default");
+  const [hintReadyAt, setHintReadyAt] = useState(0);
+  const cardsRef = useRef([]);
 
   useEffect(() => {
     const conn = connect({
@@ -31,6 +36,12 @@ function App() {
         switch (data.type) {
           case "refreshGame":
             setSelectedCards([]);
+            // Start the hint cooldown when the table changes, but not on the first
+            // table we see (joining mid-game shouldn't lock the button).
+            if (cardsRef.current.length > 0 && !sameCards(cardsRef.current, data.cards)) {
+              setHintReadyAt(Date.now() + HINT_COOLDOWN_MS);
+            }
+            cardsRef.current = data.cards;
             setCards(data.cards);
             setPlayers(data.players.sort(comparePlayers));
             if (data.startTime) {
@@ -98,6 +109,7 @@ function App() {
         mode={mode}
         setMode={setMode}
         newGame={newGame}
+        hintReadyAt={hintReadyAt}
       />
       <div id="table" className={mode === "default" ? undefined : mode}>
         {cards.map((card, index) => {

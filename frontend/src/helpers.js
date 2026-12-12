@@ -34,4 +34,17 @@ const formatDuration = (ms) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
-export { comparePlayers, formatDuration, findSet, intToBinaryArray, togglePresence };
+const sameCards = (a, b) => a.length === b.length && a.every((c, i) => c === b[i]);
+
+// Whole seconds until `readyAt` (ms timestamps), rounded up, never negative.
+const secondsLeft = (readyAt, now) => Math.max(0, Math.ceil((readyAt - now) / 1000));
+
+export {
+  comparePlayers,
+  formatDuration,
+  findSet,
+  intToBinaryArray,
+  sameCards,
+  secondsLeft,
+  togglePresence,
+};
