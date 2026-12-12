@@ -9,7 +9,11 @@ function Card(props) {
     <div
       className={`card ${props.selected ? "selected" : ""}`}
       style={{ gridArea: props.position }}
-      onClick={props.handleClick}
+      onPointerDown={(e) => {
+        // Toggle on finger-down, not click: each finger gets its own pointerdown,
+        // so two fingers on two cards select both.
+        if (e.button === 0) props.handleClick();
+      }}
     >
       {" "}
       {dotsPresent.map((dotPresent, index) => {

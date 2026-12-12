@@ -11,7 +11,14 @@ import { connect } from "./socket";
 function App() {
   const socket = useRef();
   const [cards, setCards] = useState([]);
-  const [selectedCards, setSelectedCards] = useState([]);
+  const [selectedCards, setSelectedCardsState] = useState([]);
+  // Mirror selection in a ref so near-simultaneous touches each build on the
+  // latest selection rather than a stale render's.
+  const selectedRef = useRef([]);
+  const setSelectedCards = (next) => {
+    selectedRef.current = next;
+    setSelectedCardsState(next);
+  };
   const [players, setPlayers] = useState([]);
   const [name, setName] = useState("");
   const [startTime, setStartTime] = useState(() => Date.now());
@@ -47,7 +54,7 @@ function App() {
   const guess = (cards) => socket.current.send({ type: "guess", cards });
 
   function handleClick(card) {
-    let newSelectedCards = togglePresence(selectedCards, card);
+    let newSelectedCards = togglePresence(selectedRef.current, card);
     if (newSelectedCards.length > 0) {
       guess(newSelectedCards);
     }
