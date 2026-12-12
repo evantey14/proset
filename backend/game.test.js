@@ -84,17 +84,20 @@ test("removePlayer and snapshot sorting", () => {
   assert.equal(typeof g.snapshot().startTime, "string");
 });
 
-test("timer restarts at 0 when someone joins after a minute with nobody connected", () => {
+test("joining after a minute with nobody connected starts a new game", () => {
   let t = 0;
   const g = new Game({ now: () => t });
-  const table = [...g.table];
   const a = g.addPlayer();
+  g.table = [1, 2, 3, 0, 0, 0, 0]; // a game in progress
+  g.deck = [];
   t = 5_000;
   g.removePlayer(a); // room is empty from t = 5s
   t = 5_000 + 60_000;
   g.addPlayer();
   assert.equal(g.startTime, 65_000);
-  assert.deepEqual(g.table, table); // same cards, just a fresh clock
+  assert.equal(g.table.length, 7);
+  assert.ok(g.table.every((c) => c !== 0));
+  assert.equal(g.deck.length, 56);
 });
 
 test("timer keeps running if the room was empty for under a minute", () => {
