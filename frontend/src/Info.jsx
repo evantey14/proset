@@ -18,8 +18,12 @@ function Info(props) {
         <strong>Goal</strong>: Find a set of cards with an even number of each
         {props.mode === "bw" ? "" : " color"} dot.
       </p>
-      <p>Game Duration: {formatDuration(duration)}</p>
-      <p>High Scores:</p>
+      <p>
+        <strong>Time</strong>: {formatDuration(duration)}
+      </p>
+      <p>
+        <strong>Best Times</strong>:
+      </p>
       <ol>
         {props.highScores.map((s) => (
           <li key={s}>{formatDuration(s)}</li>
