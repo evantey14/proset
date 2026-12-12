@@ -183,6 +183,16 @@
   display: flex;
   gap: 8px;
 }
+.actions .solve {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
 
 /* Styled like a card: same gray, a shade darker on hover and press. */
 .solve {

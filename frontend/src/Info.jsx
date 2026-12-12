@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { formatDuration } from "./helpers";
 import ModePicker from "./ModePicker";
+import { Lightbulb, Restart } from "./Icons";
 
 function Info(props) {
   const [duration, setDuration] = useState(0);
@@ -27,9 +28,11 @@ function Info(props) {
       <ModePicker mode={props.mode} setMode={props.setMode} />
       <div className="actions">
         <button className="solve" onClick={props.solve}>
+          <Lightbulb />
           Show me a set
         </button>
         <button className="solve" onClick={props.newGame}>
+          <Restart />
           New game
         </button>
       </div>
