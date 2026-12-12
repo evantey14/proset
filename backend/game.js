@@ -2,6 +2,8 @@ import desserts from "./desserts.js";
 
 const TABLE_SIZE = 7;
 const CARD_COUNT = 63; // each card is a non-zero 6-bit mask of colored dots
+// If nobody is connected this long, the next player to join gets a fresh clock.
+const IDLE_RESET_MS = 60_000;
 
 export const isValidSet = (cards) =>
   cards.length > 0 &&
@@ -32,6 +34,7 @@ export class Game {
     this.rng = rng;
     this.now = now;
     this.players = [];
+    this.emptySince = this.now(); // nobody has joined yet
     this.restart();
   }
 
@@ -45,6 +48,10 @@ export class Game {
   }
 
   addPlayer() {
+    if (this.emptySince !== null && this.now() - this.emptySince >= IDLE_RESET_MS) {
+      this.startTime = this.now();
+    }
+    this.emptySince = null;
     const name = pickName(new Set(this.players.map((p) => p.name)), this.rng);
     this.players.push({ name, score: 0 });
     return name;
@@ -52,6 +59,7 @@ export class Game {
 
   removePlayer(name) {
     this.players = this.players.filter((p) => p.name !== name);
+    if (this.players.length === 0) this.emptySince = this.now();
   }
 
   guess(name, cards) {

@@ -83,3 +83,46 @@ test("removePlayer and snapshot sorting", () => {
   ]);
   assert.equal(typeof g.snapshot().startTime, "string");
 });
+
+test("timer restarts at 0 when someone joins after a minute with nobody connected", () => {
+  let t = 0;
+  const g = new Game({ now: () => t });
+  const table = [...g.table];
+  const a = g.addPlayer();
+  t = 5_000;
+  g.removePlayer(a); // room is empty from t = 5s
+  t = 5_000 + 60_000;
+  g.addPlayer();
+  assert.equal(g.startTime, 65_000);
+  assert.deepEqual(g.table, table); // same cards, just a fresh clock
+});
+
+test("timer keeps running if the room was empty for under a minute", () => {
+  let t = 0;
+  const g = new Game({ now: () => t });
+  const a = g.addPlayer();
+  t = 5_000;
+  g.removePlayer(a);
+  t = 5_000 + 59_999;
+  g.addPlayer();
+  assert.equal(g.startTime, 0);
+});
+
+test("timer keeps running while at least one player stays connected", () => {
+  let t = 0;
+  const g = new Game({ now: () => t });
+  g.addPlayer();
+  const b = g.addPlayer();
+  g.removePlayer(b);
+  t = 10 * 60_000;
+  g.addPlayer();
+  assert.equal(g.startTime, 0);
+});
+
+test("a fresh server counts as empty from the start", () => {
+  let t = 0;
+  const g = new Game({ now: () => t });
+  t = 3 * 60_000;
+  g.addPlayer();
+  assert.equal(g.startTime, 3 * 60_000);
+});
