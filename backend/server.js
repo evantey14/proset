@@ -80,6 +80,12 @@ export function createApp({ distDir, dbPath, pingIntervalMs = 30_000 }) {
       } catch {
         return;
       }
+      if (msg?.type === "newGame") {
+        console.log(`${name} started a new game`);
+        game.restart();
+        refreshGame();
+        return;
+      }
       if (msg?.type !== "guess" || !game.guess(name, msg.cards)) return;
       console.log(`${name} found a set: ${msg.cards} (${game.deck.length} remaining)`);
       if (game.isOver()) {

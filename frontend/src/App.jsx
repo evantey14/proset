@@ -69,6 +69,12 @@ function App() {
     return () => window.removeEventListener("keydown", listener);
   }, []);
 
+  function newGame() {
+    if (window.confirm("Start a new game for everyone?")) {
+      socket.current.send({ type: "newGame" });
+    }
+  }
+
   async function solve() {
     const solution = await findSet(cards);
     if (!solution) return; // no table yet (e.g. reconnecting)
@@ -84,6 +90,7 @@ function App() {
         highScores={highScores}
         mode={mode}
         setMode={setMode}
+        newGame={newGame}
       />
       <div id="table" className={mode === "default" ? undefined : mode}>
         {cards.map((card, index) => {

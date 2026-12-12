@@ -149,9 +149,62 @@
   background: black;
 }
 
-.mode {
-  display: block;
-  margin-bottom: 16px;
+/* Mode pickers: four candidates stacked while we choose one. */
+.modes {
+  margin-bottom: 24px;
+}
+.mode-picker {
+  margin-bottom: 14px;
+}
+.mode-link {
+  color: #767676;
+}
+.mode-link:hover {
+  color: black;
+}
+.mode-button {
+  padding: 4px 8px;
+  margin-right: 4px;
+}
+.mode-button.current {
+  background: #c8c8c8;
+}
+.mode-cards {
+  display: flex;
+  gap: 10px;
+}
+.mini-card {
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  grid-template-rows: repeat(3, 6px);
+  gap: 4px;
+  place-content: center;
+  width: 30px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #ebebeb;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  touch-action: manipulation;
+}
+.mini-card.current {
+  border-color: black;
+}
+.mini-card .dot {
+  width: 6px;
+  height: 6px;
+}
+.mode-radio {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
 }
 
 /* Styled like a card: same gray, a shade darker on hover and press. */
@@ -217,17 +270,15 @@
   #table {
     order: 4;
   }
-  #info > .mode {
+  #info > .modes {
     order: 5;
-    width: auto;
-    justify-self: center;
     margin: 32px 0 0;
   }
-  #info > button {
+  #info > .actions {
     order: 5;
     width: auto;
     justify-self: center;
-    margin: 12px 0 16px;
+    margin: 0 0 16px;
   }
   #scoreboard {
     order: 6;

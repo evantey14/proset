@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { formatDuration } from "./helpers";
+import { ModeButtons, ModeCards, ModeLinks, ModeRadios } from "./ModePicker";
 
 function Info(props) {
   const [duration, setDuration] = useState(0);
@@ -23,17 +24,20 @@ function Info(props) {
           <li key={s}>{formatDuration(s)}</li>
         ))}
       </ol>
-      <label className="mode">
-        Mode:{" "}
-        <select value={props.mode} onChange={(e) => props.setMode(e.target.value)}>
-          <option value="default">Default</option>
-          <option value="mono">Monochrome</option>
-          <option value="bw">Black &amp; White</option>
-        </select>
-      </label>
-      <button className="solve" onClick={props.solve}>
-        Show me a set
-      </button>
+      <div className="modes">
+        <ModeLinks mode={props.mode} setMode={props.setMode} />
+        <ModeButtons mode={props.mode} setMode={props.setMode} />
+        <ModeCards mode={props.mode} setMode={props.setMode} />
+        <ModeRadios mode={props.mode} setMode={props.setMode} />
+      </div>
+      <div className="actions">
+        <button className="solve" onClick={props.solve}>
+          Show me a set
+        </button>
+        <button className="solve" onClick={props.newGame}>
+          New game
+        </button>
+      </div>
     </div>
   );
 }

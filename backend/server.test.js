@@ -100,3 +100,19 @@ test("oversized frames close the socket", async () => {
   assert.equal(code, 1009);
   assert.equal((await fetch(`${base}/healthz`)).status, 200);
 });
+
+test("newGame restarts the table without recording a high score", async () => {
+  const c = await client();
+  await c.next("initialize");
+  const before = await c.next("refreshGame");
+  await new Promise((r) => setTimeout(r, 5)); // so the new startTime differs
+  c.send({ type: "newGame" });
+  const after = await c.next("refreshGame", (m) => m.startTime !== before.startTime);
+  assert.ok(Date.parse(after.startTime) > Date.parse(before.startTime));
+  assert.equal(after.cards.length, 7);
+  assert.ok(after.cards.every((card) => card !== 0));
+  const fresh = await client();
+  assert.deepEqual((await fresh.next("initialize")).highScores, []);
+  c.ws.close();
+  fresh.ws.close();
+});
