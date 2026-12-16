@@ -183,6 +183,45 @@
   width: 6px;
   height: 6px;
 }
+
+/* Stripes: the card split into six full-width bands, red on top. */
+.stripes .card {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(6, 1fr);
+  place-items: stretch;
+  padding: 0;
+  width: 120px;
+  height: 170px;
+}
+.mini-card.stripes {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 0;
+  place-content: stretch;
+}
+.stripes .dot {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+}
+.stripes .red {
+  grid-area: 1 / 1;
+}
+.stripes .orange {
+  grid-area: 2 / 1;
+}
+.stripes .yellow {
+  grid-area: 3 / 1;
+}
+.stripes .green {
+  grid-area: 4 / 1;
+}
+.stripes .blue {
+  grid-area: 5 / 1;
+}
+.stripes .purple {
+  grid-area: 6 / 1;
+}
 .actions {
   display: flex;
   flex-wrap: wrap; /* stack the buttons when they don't fit side by side */
@@ -310,6 +349,10 @@
     max-width: 120px;
     height: auto;
     aspect-ratio: 12 / 17;
+  }
+  .stripes .card {
+    width: 100%;
+    height: auto;
   }
 }
 

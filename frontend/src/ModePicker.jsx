@@ -6,6 +6,7 @@ const MODES = [
   { value: "default", label: "Default" },
   { value: "mono", label: "Monochrome" },
   { value: "bw", label: "Black & White" },
+  { value: "stripes", label: "Stripes" },
 ];
 
 export default function ModePicker({ mode, setMode }) {
