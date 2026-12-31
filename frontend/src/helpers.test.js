@@ -5,6 +5,7 @@ import {
   formatDuration,
   intToBinaryArray,
   sameCards,
+  scoreGains,
   secondsLeft,
   togglePresence,
 } from "./helpers.js";
@@ -45,4 +46,18 @@ test("secondsLeft rounds up and never goes negative", () => {
   assert.equal(secondsLeft(10_000, 9_001), 1);
   assert.equal(secondsLeft(10_000, 10_000), 0);
   assert.equal(secondsLeft(10_000, 99_000), 0);
+});
+
+test("scoreGains reports only players whose score rose", () => {
+  const before = [
+    { name: "Churro", score: 3 },
+    { name: "Flan", score: 5 },
+  ];
+  const after = [
+    { name: "Churro", score: 7 },
+    { name: "Flan", score: 5 },
+    { name: "Tiramisu", score: 4 }, // just joined
+  ];
+  assert.deepEqual(scoreGains(before, after), { Churro: 4 });
+  assert.deepEqual(scoreGains([], after), {});
 });

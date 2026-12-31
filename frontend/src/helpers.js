@@ -28,6 +28,15 @@ const findSet = function (cards) {
   }
 };
 
+// Points each player gained between two player lists, e.g. { Flan: 4 }.
+// Players who just joined aren't gains.
+const scoreGains = (before, after) => {
+  const old = new Map(before.map((p) => [p.name, p.score]));
+  return Object.fromEntries(
+    after.filter((p) => p.score > old.get(p.name)).map((p) => [p.name, p.score - old.get(p.name)]),
+  );
+};
+
 // Milliseconds → "m:ss" (e.g. 301000 → "5:01").
 const formatDuration = (ms) => {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -45,6 +54,7 @@ export {
   findSet,
   intToBinaryArray,
   sameCards,
+  scoreGains,
   secondsLeft,
   togglePresence,
 };

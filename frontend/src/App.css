@@ -18,6 +18,20 @@
   text-align: center;
 }
 
+/* When a player scores, a "+4" beside their score fades away. */
+.gain {
+  margin-right: 8px;
+  color: #595959;
+  font-weight: normal;
+  opacity: 0;
+  animation: gain 3s linear;
+}
+@keyframes gain {
+  from {
+    opacity: 1;
+  }
+}
+
 /* Footer links: a full-width row under everything, centered. */
 #links {
   grid-column: 1 / -1;

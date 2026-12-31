@@ -6,7 +6,7 @@ import Info from "./Info";
 import LastSet from "./LastSet";
 import Scoreboard from "./Scoreboard";
 import { positions } from "./constants";
-import { comparePlayers, findSet, sameCards, togglePresence } from "./helpers";
+import { comparePlayers, findSet, sameCards, scoreGains, togglePresence } from "./helpers";
 import { connect } from "./socket";
 
 // After the table changes, "Show me a set" waits this long so it can't be spammed.
@@ -24,6 +24,11 @@ function App() {
     setSelectedCardsState(next);
   };
   const [players, setPlayers] = useState([]);
+  const playersRef = useRef([]);
+  // Each player's latest gain, by name: { points, id }. The id restarts the
+  // scoreboard's fading "+4" when the same player scores again.
+  const [gains, setGains] = useState({});
+  const gainId = useRef(0);
   const [lastSet, setLastSet] = useState(null);
   const [name, setName] = useState("");
   const [startTime, setStartTime] = useState(() => Date.now());
@@ -45,6 +50,18 @@ function App() {
             }
             cardsRef.current = data.cards;
             setCards(data.cards);
+            const scored = Object.entries(scoreGains(playersRef.current, data.players)).map(
+              ([who, points]) => [who, { points, id: ++gainId.current }],
+            );
+            // Forget players who left, so a newcomer reusing a name doesn't replay it.
+            const here = new Set(data.players.map((p) => p.name));
+            setGains((prev) =>
+              Object.fromEntries([
+                ...Object.entries(prev).filter(([who]) => here.has(who)),
+                ...scored,
+              ]),
+            );
+            playersRef.current = data.players;
             setPlayers(data.players.sort(comparePlayers));
             setLastSet(data.lastSet);
             if (data.startTime) {
@@ -131,7 +148,7 @@ function App() {
         </div>
         <LastSet lastSet={lastSet} name={name} mode={mode} />
       </div>
-      <Scoreboard players={players} name={name} />
+      <Scoreboard players={players} gains={gains} name={name} />
       <footer id="links">
         By{" "}
         <a href="https://evantey.com" target="_blank" rel="noopener noreferrer">
