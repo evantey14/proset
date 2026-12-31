@@ -84,7 +84,7 @@ test("removePlayer and snapshot sorting", () => {
   assert.equal(typeof g.snapshot().startTime, "string");
 });
 
-test("joining after a minute with nobody connected starts a new game", () => {
+test("joining after five minutes with nobody connected starts a new game", () => {
   let t = 0;
   const g = new Game({ now: () => t });
   const a = g.addPlayer();
@@ -92,21 +92,21 @@ test("joining after a minute with nobody connected starts a new game", () => {
   g.deck = [];
   t = 5_000;
   g.removePlayer(a); // room is empty from t = 5s
-  t = 5_000 + 60_000;
+  t = 5_000 + 5 * 60_000;
   g.addPlayer();
-  assert.equal(g.startTime, 65_000);
+  assert.equal(g.startTime, 305_000);
   assert.equal(g.table.length, 7);
   assert.ok(g.table.every((c) => c !== 0));
   assert.equal(g.deck.length, 56);
 });
 
-test("timer keeps running if the room was empty for under a minute", () => {
+test("timer keeps running if the room was empty for under five minutes", () => {
   let t = 0;
   const g = new Game({ now: () => t });
   const a = g.addPlayer();
   t = 5_000;
   g.removePlayer(a);
-  t = 5_000 + 59_999;
+  t = 5_000 + 5 * 60_000 - 1;
   g.addPlayer();
   assert.equal(g.startTime, 0);
 });
@@ -125,7 +125,7 @@ test("timer keeps running while at least one player stays connected", () => {
 test("a fresh server counts as empty from the start", () => {
   let t = 0;
   const g = new Game({ now: () => t });
-  t = 3 * 60_000;
+  t = 5 * 60_000;
   g.addPlayer();
-  assert.equal(g.startTime, 3 * 60_000);
+  assert.equal(g.startTime, 5 * 60_000);
 });

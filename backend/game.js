@@ -3,7 +3,7 @@ import desserts from "./desserts.js";
 const TABLE_SIZE = 7;
 const CARD_COUNT = 63; // each card is a non-zero 6-bit mask of colored dots
 // If nobody is connected this long, the next player to join gets a new game.
-const IDLE_RESET_MS = 60_000;
+const IDLE_RESET_MS = 5 * 60_000;
 
 export const isValidSet = (cards) =>
   cards.length > 0 &&
