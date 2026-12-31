@@ -356,18 +356,20 @@
   }
   #info > p:nth-of-type(2) {
     order: 3; /* game duration */
-    margin: 0 0 24px; /* title, goal and timer group together; bigger gap before the table */
+    margin: 0 0 18px; /* title, goal and timer group together; bigger gap before the table */
   }
   /* The scoreboard and anything under the table are off screen on phones, so the
      last set shares the timer's row, right-aligned. The cards still auto-place below. */
   #info > p:nth-of-type(2),
   #last-set {
     grid-area: 3 / 1;
+    /* Same line box as the tiny cards' height, so both texts share a baseline. */
+    margin-top: -6px;
+    line-height: 30px;
   }
   #last-set {
     order: 3;
     justify-content: flex-end;
-    margin-top: -6px; /* center on the timer's text */
     padding-left: 100px; /* clear the timer */
   }
   #table {
