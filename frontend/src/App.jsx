@@ -3,6 +3,7 @@ import "./App.css";
 
 import Card from "./Card";
 import Info from "./Info";
+import LastSet from "./LastSet";
 import Scoreboard from "./Scoreboard";
 import { positions } from "./constants";
 import { comparePlayers, findSet, sameCards, togglePresence } from "./helpers";
@@ -23,6 +24,7 @@ function App() {
     setSelectedCardsState(next);
   };
   const [players, setPlayers] = useState([]);
+  const [lastSet, setLastSet] = useState(null);
   const [name, setName] = useState("");
   const [startTime, setStartTime] = useState(() => Date.now());
   const [highScores, setHighScores] = useState([]);
@@ -44,6 +46,7 @@ function App() {
             cardsRef.current = data.cards;
             setCards(data.cards);
             setPlayers(data.players.sort(comparePlayers));
+            setLastSet(data.lastSet);
             if (data.startTime) {
               setStartTime(Date.parse(data.startTime));
             }
@@ -111,19 +114,22 @@ function App() {
         newGame={newGame}
         hintReadyAt={hintReadyAt}
       />
-      <div id="table" className={mode === "default" ? undefined : mode}>
-        {cards.map((card, index) => {
-          if (card === 0) return null;
-          return (
-            <Card
-              key={card /* This makes React re-animate when card is replaced. */}
-              value={card}
-              position={positions[index]}
-              selected={selectedCards.includes(card)}
-              handleClick={() => handleClick(card)}
-            />
-          );
-        })}
+      <div id="play">
+        <div id="table" className={mode === "default" ? undefined : mode}>
+          {cards.map((card, index) => {
+            if (card === 0) return null;
+            return (
+              <Card
+                key={card /* This makes React re-animate when card is replaced. */}
+                value={card}
+                position={positions[index]}
+                selected={selectedCards.includes(card)}
+                handleClick={() => handleClick(card)}
+              />
+            );
+          })}
+        </div>
+        <LastSet lastSet={lastSet} name={name} mode={mode} />
       </div>
       <Scoreboard players={players} name={name} />
       <footer id="links">

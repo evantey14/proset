@@ -4,7 +4,6 @@ import { colors } from "./constants";
 import { intToBinaryArray } from "./helpers";
 
 function Card(props) {
-  const dotsPresent = intToBinaryArray(props.value, 6);
   return (
     <div
       className={`card ${props.selected ? "selected" : ""}`}
@@ -15,13 +14,14 @@ function Card(props) {
         if (e.button === 0) props.handleClick();
       }}
     >
-      {" "}
-      {dotsPresent.map((dotPresent, index) => {
-        if (dotPresent) {
-          return <Dot key={index} color={colors[index]} />;
-        }
-      })}{" "}
+      <Dots value={props.value} />
     </div>
+  );
+}
+
+export function Dots({ value }) {
+  return intToBinaryArray(value, 6).map(
+    (present, index) => present && <Dot key={index} color={colors[index]} />,
   );
 }
 

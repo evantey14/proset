@@ -5,7 +5,6 @@ Future ideas for Pro Set. Nothing here is planned yet. Move an idea into a desig
 ## Gameplay
 
 - **Game modes.** For example, play with fewer colors (5 or 4 dot colors, so a smaller deck and an easier game), or shuffle which color sits in which dot position each game.
-- **Show who found each set.** A brief "Tiramisu found 4 cards" note when the table changes.
 - **High scores you can trust.** Leave games where "Solve" was used out of best times, or record whether it was used and how many players there were.
 
 ## Multiplayer

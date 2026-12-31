@@ -98,6 +98,42 @@
   height: 20px;
 }
 
+/* The most recent set, as tiny cards under the table. */
+#last-set {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 410px; /* same as the table */
+  height: 30px; /* reserved even when empty, so nothing jumps */
+  margin-top: 24px;
+}
+#last-set .finder {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.last-cards {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+.last-card {
+  display: grid;
+  grid-template-columns: repeat(2, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 3px;
+  place-content: center;
+  width: 21px;
+  height: 30px;
+  background: #ebebeb;
+}
+.last-card .dot {
+  width: 4px;
+  height: 4px;
+}
+
 .red {
   background: IndianRed;
   grid-area: 1 / 1;
@@ -193,7 +229,8 @@
   width: 120px;
   height: 170px;
 }
-.mini-card.stripes {
+.mini-card.stripes,
+.stripes .last-card {
   grid-template-columns: 1fr;
   grid-template-rows: repeat(6, 1fr);
   gap: 0;
@@ -277,12 +314,14 @@
   }
 
   /* Let Info's pieces sit in the page flow so the table can go right after the timer. */
-  #info {
+  #info,
+  #play {
     display: contents;
   }
   /* One shared column, the width of the table, so everything lines up with the cards. */
   #root > *,
-  #info > * {
+  #info > *,
+  #play > * {
     width: min(100%, 330px);
     justify-self: center;
     box-sizing: border-box;
@@ -304,6 +343,18 @@
   #info > p:nth-of-type(2) {
     order: 3; /* game duration */
     margin: 0 0 24px; /* title, goal and timer group together; bigger gap before the table */
+  }
+  /* The scoreboard and anything under the table are off screen on phones, so the
+     last set shares the timer's row, right-aligned. The cards still auto-place below. */
+  #info > p:nth-of-type(2),
+  #last-set {
+    grid-area: 3 / 1;
+  }
+  #last-set {
+    order: 3;
+    justify-content: flex-end;
+    margin-top: -6px; /* center on the timer's text */
+    padding-left: 100px; /* clear the timer */
   }
   #table {
     order: 4;

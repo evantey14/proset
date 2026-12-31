@@ -129,3 +129,18 @@ test("a fresh server counts as empty from the start", () => {
   g.addPlayer();
   assert.equal(g.startTime, 5 * 60_000);
 });
+
+test("lastSet records the finder and cards in table order until the next game", () => {
+  const g = new Game();
+  assert.equal(g.snapshot().lastSet, null);
+  const n = g.addPlayer();
+  g.table = [1, 2, 3, 4, 8, 16, 32];
+  g.guess(n, [4, 8]); // rejected
+  assert.equal(g.snapshot().lastSet, null);
+  g.guess(n, [3, 1, 2]);
+  assert.deepEqual(g.snapshot().lastSet, { name: n, cards: [1, 2, 3] });
+  g.restart({ keepLastSet: true });
+  assert.deepEqual(g.snapshot().lastSet, { name: n, cards: [1, 2, 3] });
+  g.restart();
+  assert.equal(g.snapshot().lastSet, null);
+});

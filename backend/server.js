@@ -91,7 +91,8 @@ export function createApp({ distDir, dbPath, pingIntervalMs = 30_000 }) {
       if (game.isOver()) {
         scores.record(Date.now() - game.startTime);
         broadcast({ type: "refreshHighScores", highScores: scores.top() });
-        game.restart();
+        // Still show who found the winning set.
+        game.restart({ keepLastSet: true });
       }
       refreshGame();
     });

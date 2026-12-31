@@ -38,7 +38,9 @@ export class Game {
     this.restart();
   }
 
-  restart() {
+  // The last set belongs to the finished game, so drop it unless asked to keep it.
+  restart({ keepLastSet = false } = {}) {
+    if (!keepLastSet) this.lastSet = null;
     this.deck = shuffle(
       Array.from({ length: CARD_COUNT }, (_, i) => i + 1),
       this.rng,
@@ -71,6 +73,7 @@ export class Game {
     ) {
       return false;
     }
+    this.lastSet = { name, cards: this.table.filter((c) => cards.includes(c)) };
     this.table = this.table.map((c) => (cards.includes(c) ? (this.deck.shift() ?? 0) : c));
     const player = this.players.find((p) => p.name === name);
     if (player) player.score += cards.length;
@@ -87,6 +90,7 @@ export class Game {
       players: [...this.players]
         .sort((a, b) => (a.name > b.name ? 1 : -1))
         .map(({ name, score }) => ({ name, score })),
+      lastSet: this.lastSet,
       startTime: new Date(this.startTime).toISOString(),
     };
   }
